@@ -1,0 +1,34 @@
+/* Design tokens as CSS custom properties (mirrors theme.extend in tailwind.config.js) */
+:root {
+  --c-bg: #0A0A0B;
+  --c-surface: #121214;
+  --c-surface-2: #1A1A1D;
+  --c-border: rgba(255, 255, 255, .08);
+  --c-border-strong: rgba(255, 255, 255, .18);
+  --c-text: #F5F5F7;
+  --c-muted: #A1A1AA;
+  --c-accent: #F0301C;         /* AUTO MK logo red (decorative uses) */
+  --c-accent-strong: #C8240F;  /* accent badge background with white text (≥4.5:1) */
+  --c-whatsapp: #25D366;
+  --c-skeleton-bg: #0F0F0F;
+  --c-skeleton: #3F3F3F;
+
+  --radius-card: 20px;
+  --radius-pill: 999px;
+  --tracking-display: -0.03em;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --font-display: "Inter Tight", Inter, system-ui, sans-serif;
+  --font-body: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  --header-h: 64px;
+  --gutter: 16px;
+}
+
+@media (min-width: 744px) {
+  :root {
+    --header-h: 76px;
+    --gutter: 24px;
+  }
+}

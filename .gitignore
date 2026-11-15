@@ -1,9 +1,13 @@
 node_modules/
 .env
+.env.*
+!.env.example
+!web/.env.demo
 *.db
 *.db-shm
 *.db-wal
 uploads/
 dist/
+raw/
 .DS_Store
 –

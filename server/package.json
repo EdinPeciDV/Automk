@@ -5,7 +5,10 @@
   "scripts": {
     "start": "node src/index.js",
     "dev": "nodemon src/index.js",
-    "seed": "node src/seed.js"
+    "dev:demo": "nodemon src/index.js --db=./automk.demo.db",
+    "start:demo": "node src/index.js --db=./automk.demo.db",
+    "seed": "node src/seed.js",
+    "seed:demo": "node src/seed.js --db=./automk.demo.db"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.0",

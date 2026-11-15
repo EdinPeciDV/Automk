@@ -1,0 +1,166 @@
+[
+  {
+    "slug": "volkswagen",
+    "name": "Volkswagen",
+    "logo": "/assets/brands/volkswagen.svg",
+    "country": "Germany",
+    "models": [
+      "Golf",
+      "Touareg",
+      "Arteon"
+    ]
+  },
+  {
+    "slug": "bmw",
+    "name": "BMW",
+    "logo": "/assets/brands/bmw.svg",
+    "country": "Germany",
+    "models": [
+      "M3",
+      "X5",
+      "M5",
+      "XM",
+      "M2"
+    ]
+  },
+  {
+    "slug": "mercedes-benz",
+    "name": "Mercedes-Benz",
+    "logo": "/assets/brands/mercedes-benz.svg",
+    "country": "Germany",
+    "models": [
+      "G-Class",
+      "AMG GT",
+      "S-Class",
+      "GLE"
+    ]
+  },
+  {
+    "slug": "audi",
+    "name": "Audi",
+    "logo": "/assets/brands/audi.svg",
+    "country": "Germany",
+    "models": [
+      "R8",
+      "RS6",
+      "RS Q8",
+      "RS e-tron GT"
+    ]
+  },
+  {
+    "slug": "alfa-romeo",
+    "name": "Alfa Romeo",
+    "logo": "/assets/brands/alfa-romeo.svg",
+    "country": "Italy",
+    "models": [
+      "Giulia",
+      "Stelvio"
+    ]
+  },
+  {
+    "slug": "lamborghini",
+    "name": "Lamborghini",
+    "logo": "/assets/brands/lamborghini.svg",
+    "country": "Italy",
+    "models": [
+      "Urus",
+      "Huracán",
+      "Revuelto"
+    ]
+  },
+  {
+    "slug": "ferrari",
+    "name": "Ferrari",
+    "logo": "/assets/brands/ferrari.svg",
+    "country": "Italy",
+    "models": [
+      "Roma",
+      "SF90",
+      "Purosangue",
+      "812"
+    ]
+  },
+  {
+    "slug": "porsche",
+    "name": "Porsche",
+    "logo": "/assets/brands/porsche.svg",
+    "country": "Germany",
+    "models": [
+      "911",
+      "Cayenne",
+      "Taycan"
+    ]
+  },
+  {
+    "slug": "maserati",
+    "name": "Maserati",
+    "logo": "/assets/brands/maserati.svg",
+    "country": "Italy",
+    "models": [
+      "MC20",
+      "Quattroporte"
+    ]
+  },
+  {
+    "slug": "bentley",
+    "name": "Bentley",
+    "logo": "/assets/brands/bentley.svg",
+    "country": "United Kingdom",
+    "models": [
+      "Continental GT",
+      "Bentayga",
+      "Flying Spur"
+    ]
+  },
+  {
+    "slug": "rolls-royce",
+    "name": "Rolls-Royce",
+    "logo": "/assets/brands/rolls-royce.svg",
+    "country": "United Kingdom",
+    "models": [
+      "Cullinan",
+      "Ghost"
+    ]
+  },
+  {
+    "slug": "aston-martin",
+    "name": "Aston Martin",
+    "logo": "/assets/brands/aston-martin.svg",
+    "country": "United Kingdom",
+    "models": [
+      "DB12",
+      "Vantage",
+      "DBX"
+    ]
+  },
+  {
+    "slug": "mclaren",
+    "name": "McLaren",
+    "logo": "/assets/brands/mclaren.svg",
+    "country": "United Kingdom",
+    "models": [
+      "720S",
+      "Artura"
+    ]
+  },
+  {
+    "slug": "land-rover",
+    "name": "Land Rover",
+    "logo": "/assets/brands/land-rover.svg",
+    "country": "United Kingdom",
+    "models": [
+      "Range Rover",
+      "Defender"
+    ]
+  },
+  {
+    "slug": "tesla",
+    "name": "Tesla",
+    "logo": "/assets/brands/tesla.svg",
+    "country": "USA",
+    "models": [
+      "Model S",
+      "Roadster"
+    ]
+  }
+]

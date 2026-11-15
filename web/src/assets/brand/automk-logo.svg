@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 140" role="img" aria-label="AUTO MK">
+  <title>AUTO MK</title>
+  <g id="car" fill="none" stroke="#F0301C" stroke-linecap="round" stroke-linejoin="round">
+    <path id="car-1" stroke-width="9" d="M128 12 C158 5 194 2 214 4 C230 6 240 13 245 24"/>
+    <path id="car-2" stroke-width="5.5" d="M38 47 C64 36 98 21 130 12"/>
+    <path id="car-3" stroke-width="8" d="M64 52 C98 43 130 33 158 25 C180 18 198 12 215 7"/>
+    <path id="car-4" stroke-width="4" d="M3 66 C15 56 27 50 38 47 M3 66 C18 75 40 82 64 84"/>
+    <path id="car-5" stroke-width="2.4" d="M11 65 C28 61 45 60 61 61 M13 71 C30 69 45 69 59 70"/>
+    <path id="car-6" stroke-width="8" d="M5 76 C22 94 62 106 112 112 C140 115 160 116 178 120"/>
+    <path id="car-7" stroke-width="5.5" d="M161 114 C163 90 177 76 195 74 C207 74 215 80 219 88"/>
+    <path id="car-8" stroke-width="3.5" d="M216 40 C224 30 238 26 252 28 C246 36 234 42 216 40"/>
+  </g>
+  <g id="wordmark" fill="#FFFFFF" fill-rule="evenodd" transform="translate(0 122) skewX(-16) translate(0 -122)">
+    <path id="wm-1" d="M196 122 L218 58 H236 L258 122 H241 L237 109 H217 L213 122 Z M221 96 H233 L227 76 Z"/>
+    <path id="wm-2" d="M263 58 H280 V100 Q280 106 286 106 H294 Q300 106 300 100 V58 H317 V102 Q317 122 297 122 H283 Q263 122 263 102 Z"/>
+    <path id="wm-3" d="M321 58 H375 V73 H356.5 V122 H339.5 V73 H321 Z"/>
+    <path id="wm-4" d="M398 58 H418 Q437 58 437 77 V103 Q437 122 418 122 H398 Q379 122 379 103 V77 Q379 58 398 58 Z M402 73 Q396 73 396 79 V101 Q396 107 402 107 H414 Q420 107 420 101 V79 Q420 73 414 73 Z"/>
+    <path id="wm-5" d="M459 122 V58 H477 L494 92 L511 58 H529 V122 H512 V88 L499 112 H489 L476 88 V122 Z"/>
+    <path id="wm-6" d="M535 58 H552 V82 L573 58 H593 L567 87 L595 122 H574 L552 95 V122 H535 Z"/>
+  </g>
+</svg>

@@ -78,6 +78,9 @@ label { display: block; font-size: 11px; letter-spacing: .08em; color: var(--sto
 .badge-available { background: rgba(80,200,120,.15); color: #50C878; }
 .badge-reserved  { background: rgba(212,185,122,.15); color: var(--champagne); }
 .badge-arriving  { background: rgba(100,150,255,.15); color: #6496FF; }
+.badge-sold      { background: rgba(255,255,255,.1); color: #F5F1E8; }
+.badge-offer     { background: rgba(240,48,28,.18); color: #FF6A55; }
+.badge-source    { background: rgba(212,185,122,.15); color: var(--champagne); }
 
 .error-msg { color: var(--red); font-size: 12px; margin-top: 4px; }
 

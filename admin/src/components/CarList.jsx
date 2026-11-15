@@ -8,8 +8,17 @@ const BRANDS = [
   'rolls-royce','aston-martin','mclaren','land-rover','tesla'
 ];
 
+const STATUS_LABELS = { available: 'Në dispozicion', reserved: 'E rezervuar', arriving: 'Në ardhje', sold: 'E shitur' };
+const FUEL_LABELS = { petrol: 'Benzinë', diesel: 'Naftë', hybrid: 'Hibride', electric: 'Elektrike', phev: 'Hibride plug-in' };
+
 function normalize(s) {
   return String(s || '').toLowerCase().replace(/[-\s]/g, '');
+}
+
+function offerActive(car) {
+  if (car.offerPrice == null) return false;
+  if (!car.offerEndsAt) return true;
+  return new Date(car.offerEndsAt).getTime() > Date.now();
 }
 
 function matches(car, q) {
@@ -18,14 +27,19 @@ function matches(car, q) {
   return (
     normalize(car.brand).includes(n) ||
     normalize(car.model).includes(n) ||
+    normalize(car.code).includes(n) ||
     normalize(car.type).includes(n) ||
     normalize(car.colour).includes(n) ||
     normalize(car.fuel).includes(n) ||
+    normalize(FUEL_LABELS[car.fuel]).includes(n) ||
     String(car.year).includes(q) ||
-    String(car.price).includes(q) ||
-    normalize(car.status).includes(n)
+    String(car.price ?? '').includes(q) ||
+    normalize(car.status).includes(n) ||
+    normalize(STATUS_LABELS[car.status]).includes(n)
   );
 }
+
+const fmt = n => Number(n).toLocaleString('de-DE');
 
 export default function CarList() {
   const navigate = useNavigate();
@@ -33,6 +47,7 @@ export default function CarList() {
   const [loading, setLoading]   = useState(true);
   const [error, setError]       = useState('');
   const [brand, setBrand]       = useState('');
+  const [status, setStatus]     = useState('');
   const [search, setSearch]     = useState('');
   const [deleting, setDeleting] = useState(null);
 
@@ -40,9 +55,12 @@ export default function CarList() {
 
   async function load() {
     setLoading(true);
+    setError('');
     try {
-      const params = brand ? `?brand=${brand}` : '';
-      const { data } = await api.get('/cars' + params);
+      /* status=all keeps sold cars visible; no limit = every car (no 50-car cap) */
+      const params = new URLSearchParams({ status: 'all' });
+      if (brand) params.set('brand', brand);
+      const { data } = await api.get('/cars?' + params.toString());
       setCars(data);
     } catch { setError('Dështoi ngarkimi i makinave'); }
     finally  { setLoading(false); }
@@ -58,7 +76,10 @@ export default function CarList() {
     finally  { setDeleting(null); }
   }
 
-  const filtered = useMemo(() => cars.filter(c => matches(c, search.trim())), [cars, search]);
+  const filtered = useMemo(
+    () => cars.filter(c => (!status || c.status === status) && matches(c, search.trim())),
+    [cars, search, status]
+  );
 
   return (
     <div>
@@ -77,28 +98,31 @@ export default function CarList() {
 
       {/* search + filter bar */}
       <div style={{ display: 'flex', gap: 10, marginBottom: 20, flexWrap: 'wrap' }}>
-        {/* search */}
         <div style={{ flex: 1, minWidth: 200, position: 'relative' }}>
           <span style={searchIcon}>🔍</span>
           <input
             value={search}
             onChange={e => setSearch(e.target.value)}
-            placeholder="Kërko: Golf, Porsche, Audi A, SUV…"
+            placeholder="Kërko: Golf, Porsche, kodi 8099, SUV…"
             style={{ paddingLeft: 36 }}
+            aria-label="Kërko makina"
             autoFocus
           />
           {search && (
-            <button onClick={() => setSearch('')} style={clearBtn} title="Clear">✕</button>
+            <button onClick={() => setSearch('')} style={clearBtn} title="Pastro" aria-label="Pastro kërkimin">✕</button>
           )}
         </div>
-        {/* brand filter */}
-        <select value={brand} onChange={e => { setBrand(e.target.value); setSearch(''); }} style={{ width: 170 }}>
+        <select value={brand} onChange={e => { setBrand(e.target.value); setSearch(''); }} style={{ width: 170 }} aria-label="Brendi">
           <option value="">Të gjitha brendet</option>
           {BRANDS.map(b => (
             <option key={b} value={b}>
               {b.replace(/-/g,' ').replace(/\b\w/g, l => l.toUpperCase())}
             </option>
           ))}
+        </select>
+        <select value={status} onChange={e => setStatus(e.target.value)} style={{ width: 170 }} aria-label="Statusi">
+          <option value="">Të gjitha statuset</option>
+          {Object.entries(STATUS_LABELS).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
         </select>
       </div>
 
@@ -151,8 +175,9 @@ function Highlight({ text, query }) {
 
 function CarRow({ car, search, onEdit, onDelete, deleting }) {
   const img = car.images?.[0];
+  const offer = offerActive(car);
   return (
-    <div className="card" style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '14px 18px' }}>
+    <div className="card" style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '14px 18px', flexWrap: 'wrap' }}>
       {/* thumbnail */}
       <div style={{ width: 72, height: 52, borderRadius: 6, overflow: 'hidden', background: '#0B1320', flexShrink: 0 }}>
         {img
@@ -161,31 +186,34 @@ function CarRow({ car, search, onEdit, onDelete, deleting }) {
       </div>
 
       {/* info */}
-      <div style={{ flex: 1, minWidth: 0 }}>
+      <div style={{ flex: 1, minWidth: 200 }}>
         <div style={{ fontWeight: 500, fontSize: 15 }}>
           {car.year}{' '}
           <Highlight text={car.brand} query={search} />{' '}
           <Highlight text={car.model} query={search} />
+          {car.code && <span className="text-stone" style={{ fontSize: 12, marginLeft: 8 }}>Kodi <Highlight text={car.code} query={search} /></span>}
         </div>
         <div className="text-sm text-stone" style={{ marginTop: 3, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <span><Highlight text={car.type} query={search} /></span>
           <span>·</span>
-          <span>{car.km.toLocaleString()} km</span>
+          <span>{fmt(car.km)} km</span>
           <span>·</span>
-          <span>€{car.price.toLocaleString()}</span>
+          {car.price == null
+            ? <span>Çmimi me kërkesë</span>
+            : <span style={offer ? { textDecoration: 'line-through' } : undefined}>€{fmt(car.price)}</span>}
+          {offer && <span style={{ color: '#F0301C' }}>Ofertë €{fmt(car.offerPrice)}</span>}
           <span>·</span>
-          <span><Highlight text={car.fuel} query={search} /></span>
+          <span>{FUEL_LABELS[car.fuel] || car.fuel}</span>
           {car.colour && <><span>·</span><span><Highlight text={car.colour} query={search} /></span></>}
         </div>
       </div>
 
       {/* actions */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
-        <span className={`badge badge-${car.status}`}>
-          <Highlight text={car.status} query={search} />
-        </span>
+        <span className={`badge badge-${car.status}`}>{STATUS_LABELS[car.status] || car.status}</span>
+        {offer && <span className="badge badge-offer">Ofertë</span>}
         {car.featured && (
-          <span className="badge" style={{ background: 'rgba(212,185,122,.15)', color: '#D4B97A' }}>⭐</span>
+          <span className="badge" style={{ background: 'rgba(212,185,122,.15)', color: '#D4B97A' }} title="E featuruar">⭐</span>
         )}
         <button className="btn btn-secondary btn-sm" onClick={onEdit}>Ndrysho</button>
         <button className="btn btn-danger btn-sm" onClick={onDelete} disabled={deleting}>

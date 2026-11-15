@@ -3,6 +3,7 @@ import { Routes, Route, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../App';
 import CarList from '../components/CarList';
 import CarForm from '../components/CarForm';
+import Leads from './Leads';
 
 export default function Dashboard() {
   const { admin, logout } = useAuth();
@@ -25,6 +26,9 @@ export default function Dashboard() {
           </NavLink>
           <NavLink to="/admin/dashboard/new" style={navStyle}>
             <span>➕</span> Shto Makinë
+          </NavLink>
+          <NavLink to="/admin/dashboard/leads" style={navStyle}>
+            <span>📨</span> Kërkesat
           </NavLink>
         </nav>
         <div style={s.sidebarBottom}>
@@ -61,6 +65,7 @@ export default function Dashboard() {
             <Route path="dashboard" element={<CarList />} />
             <Route path="dashboard/new" element={<CarForm />} />
             <Route path="dashboard/edit/:id" element={<CarForm />} />
+            <Route path="dashboard/leads" element={<Leads />} />
           </Routes>
         </div>
       </div>
