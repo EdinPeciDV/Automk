@@ -10,14 +10,15 @@
 const env = (typeof import.meta !== 'undefined' && import.meta.env) || {};
 
 const isDev = Boolean(env.DEV);
-const SITE_URL_DEFAULT = 'https://automk-three.vercel.app';
+const SITE_URL_DEFAULT = 'https://automk.vip';
 
 export const CONFIG = {
   brand: {
     name: 'AUTO MK',                          // logo / big display uses
     nameText: 'Auto MK',                      // running text and WhatsApp messages
-    logoRound: '/brand/automk-logo-round.png' // favicon, Open Graph, JSON-LD logo
-    // The inline header/intro logo is src/assets/brand/automk-logo.svg (Logo.jsx)
+    logoFull: '/brand/automk-logo-full.png',
+    logoOg: '/brand/automk-og.png',
+    logoIcon: '/brand/automk-icon-512.png'
   },
 
   contact: {
@@ -29,10 +30,10 @@ export const CONFIG = {
     whatsapp: '+38345777776',
     // CONFIRM which number has WhatsApp/Viber
     viber: '+38345777776',
-    email: '',                                // PLACEHOLDER: showroom e-mail address
-    address: '',                              // PLACEHOLDER: showroom street address, city
-    coordinates: { lat: null, lng: null },    // PLACEHOLDER: showroom coordinates (Get directions)
-    mapsUrl: ''                               // PLACEHOLDER: Google Maps place URL (optional; built from coordinates when empty)
+    email: 'it.automk@gmail.com',
+    address: 'Fushë Kosovë, Kosovo',
+    coordinates: { lat: 42.5802919, lng: 21.1304302 },
+    mapsUrl: 'https://www.google.com/maps/place/AUTO+MK/@42.5802919,21.1304302,17z/data=!3m1!4b1!4m6!3m5!1s0x13549fbce84e3779:0xd5618f5c0ac30ce6!8m2!3d42.5802919!4d21.1304302'
   },
 
   social: {
@@ -60,10 +61,10 @@ export const CONFIG = {
 
   scene: {
     /* phone (<744px): full-screen photo */
-    phone: { src: '/showroom/showroom-urus-black-front.jpg', position: '70% 50%' },
+    phone: { src: '/showroom/showroom-urus-yellow-front.jpg', position: '70% 50%' },
     /* tablet/desktop (≥744px): the fixed-size car layer inside the animated atmosphere */
     car: {
-      src: '/showroom/showroom-urus-black-front.jpg',
+      src: '/showroom/showroom-urus-yellow-front.jpg',
       /* points of interest as fractions of the photo, for glints and the sign glow */
       headlights: [[0.215, 0.53], [0.83, 0.52]],
       sign: [0.79, 0.055]
